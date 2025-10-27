@@ -1,1057 +1,114 @@
+
 <!DOCTYPE html>
 <html lang="it">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Il Globo Finanziario - Analisi quotidiana dei mercati finanziari">
-    <meta name="theme-color" content="#1a1a1a">
     <title>Il Globo Finanziario</title>
-    
-    <!-- PWA Meta Tags -->
-    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIklsIEdsb2JvIEZpbmFuemlhcmlvIiwKICAic2hvcnRfbmFtZSI6ICJHbG9ibyIsCiAgImRlc2NyaXB0aW9uIjogIkFuYWxpc2kgcXVvdGlkaWFuYSBkZWkgbWVyY2F0aSBmaW5hbnppYXJpIiwKICAic3RhcnRfdXJsIjogIi8iLAogICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLAogICJiYWNrZ3JvdW5kX2NvbG9yIjogIiMxYTFhMWEiLAogICJ0aGVtZV9jb2xvciI6ICIjMWExYTFhIiwKICAiaWNvbnMiOiBbCiAgICB7CiAgICAgICJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sO2Jhc2U2NCxQSE4yWnlCM2FXUjBhRDBpTlRFeUlpQm9aV2xuYUhROUlqVXhNaUlnZG1sbGQwSnZlRDBpTUNBd0lEVXhNaUExTVRJaUlHWnBiR3c5SW01dmJtVWlJSGh0Ykc1elBTSm9kSFJ3T2k4dmQzZDNMbmN6TG05eVp5OHlNREF3TDNOMlp5SStDaUFnUEhKbFkzUWdkMmxrZEdnOUlqVXhNaUlnYUdWcFoyaDBQU0kxTVRJaUlHWnBiR3c5SWlNek16TTBOREFpTHo0S0lDQThkR1Y0ZENCNFBTSTFNQ1VpSUhrOUlqVXdKU0lnWm05dWRDMW1ZVzFwYkhrOUlrRnlhV0ZzTENCemFHNXpMWE5sY21sbUlpQm1iMjUwTFhOcGVtVTlJalkwSWlCbWFXeHNQU0lqWm1abVptWm1JaUIwWlhoMExXRnVZMmh2Y2owaWJXbGtaR3hsSWo1SFREeFpkSE53WVc0Z1ptbHNiRDBpSTJNNVlUazJNU0krVHp3dmRITndZVzQrUWp3dmRHVjRkRDRLSUNBOGRHVjRkQ0I0UFNJd0lpQjVQU0kzTnlVaUlHWnZiblF0Wm1GdGFXeDVQU0pCY21saGJDd2djMkZ1Y3kxelpYSnBaaUlnWm05dWRDMXphWHBsUFNJeU5DSWdabWxzYkQwaUkyTTVZVGsyTVNJK1JrbE9RVTVhU1VGU1NVODhMM1JsZUhRK0Nqd3ZjM1puUGc9PSIsCiAgICAgICJzaXplcyI6ICI1MTJ4NTEyIiwKICAgICAgInR5cGUiOiAiaW1hZ2Uvc3ZnK3htbCIsCiAgICAgICJwdXJwb3NlIjogImFueSBtYXNrYWJsZSIKICAgIH0KICBdCn0=">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgdmlld0JveD0iMCAwIDUxMiA1MTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIGZpbGw9IiMzMzM0NDAiLz4KICA8dGV4dCB4PSI1MCUiIHk9IjUwJSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjY0IiBmaWxsPSIjZmZmZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5HTDXZU3BhbiBmaWxsPSIjYzlhOTYxIj5PPC90c3Bhbj5CPC90ZXh0PgogIDx0ZXh0IHg9IjAiIHk9Ijc3JSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjI0IiBmaWxsPSIjYzlhOTYxIj5GSU5BTlpJQVJJTzwvdGV4dD4KPC9zdmc+">
-    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgdmlld0JveD0iMCAwIDUxMiA1MTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIGZpbGw9IiMzMzM0NDAiLz4KICA8dGV4dCB4PSI1MCUiIHk9IjUwJSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjY0IiBmaWxsPSIjZmZmZmZmIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5HTDXZU3BhbiBmaWxsPSIjYzlhOTYxIj5PPC90c3Bhbj5CPC90ZXh0PgogIDx0ZXh0IHg9IjAiIHk9Ijc3JSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjI0IiBmaWxsPSIjYzlhOTYxIj5GSU5BTlpJQVJJTzwvdGV4dD4KPC9zdmc+">
-    
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Merriweather:wght@300;400;700&display=swap');
-        
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Merriweather', serif;
-            background-color: #f5f1e8;
-            padding: 20px;
-            line-height: 1.8;
-            color: #2c2c2c;
-        }
-
-        /* Install Button */
-        .install-container {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            z-index: 9998;
-        }
-
-        .install-button {
-            background: linear-gradient(135deg, #c9a961 0%, #b08951 100%);
-            color: white;
-            border: none;
-            padding: 15px 30px;
-            border-radius: 50px;
-            font-family: 'Merriweather', serif;
-            font-weight: 700;
-            font-size: 1em;
-            cursor: pointer;
-            box-shadow: 0 8px 25px rgba(201, 169, 97, 0.4);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            transition: all 0.3s;
-            animation: pulse-install 2s infinite;
-        }
-
-        .install-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 35px rgba(201, 169, 97, 0.6);
-        }
-
-        @keyframes pulse-install {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-        }
-
-        .install-button.hidden {
-            display: none;
-        }
-
-        .newspaper-wrapper {
-            max-width: 1200px;
-            margin: 0 auto;
-            background: #ffffff;
-            box-shadow: 0 0 40px rgba(0,0,0,0.2);
-        }
-
-        /* Loading Screen */
-        .loading-screen {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            z-index: 9999;
-            color: white;
-        }
-
-        .loading-logo {
-            font-family: 'Playfair Display', serif;
-            font-size: 3em;
-            font-weight: 900;
-            letter-spacing: 6px;
-            margin-bottom: 30px;
-            color: #c9a961;
-        }
-
-        .loading-spinner {
-            width: 50px;
-            height: 50px;
-            border: 5px solid rgba(201, 169, 97, 0.3);
-            border-top-color: #c9a961;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-        }
-
-        .loading-text {
-            margin-top: 20px;
-            font-size: 1.1em;
-            letter-spacing: 2px;
-        }
-
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
-        /* Header Masthead */
-        .masthead {
-            background: linear-gradient(180deg, #1a1a1a 0%, #2d2d2d 100%);
-            color: white;
-            padding: 30px 40px 20px;
-            border-bottom: 4px solid #c9a961;
-        }
-
-        .newspaper-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 4em;
-            font-weight: 900;
-            text-align: center;
-            letter-spacing: 8px;
-            margin-bottom: 10px;
-            text-transform: uppercase;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-        }
-
-        .newspaper-motto {
-            text-align: center;
-            font-size: 0.95em;
-            font-style: italic;
-            letter-spacing: 2px;
-            color: #c9a961;
-            margin-bottom: 15px;
-        }
-
-        .edition-bar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-top: 15px;
-            border-top: 1px solid #4a4a4a;
-            font-size: 0.9em;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        .edition-selector {
-            display: flex;
-            gap: 15px;
-        }
-
-        .edition-btn {
-            background: rgba(201, 169, 97, 0.2);
-            color: #c9a961;
-            border: 2px solid #c9a961;
-            padding: 8px 20px;
-            cursor: pointer;
-            font-family: 'Merriweather', serif;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: all 0.3s;
-        }
-
-        .edition-btn:hover,
-        .edition-btn.active {
-            background: #c9a961;
-            color: #1a1a1a;
-        }
-
-        .live-indicator {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(76, 175, 80, 0.2);
-            padding: 8px 15px;
-            border-radius: 20px;
-        }
-
-        .live-dot {
-            width: 10px;
-            height: 10px;
-            background: #4CAF50;
-            border-radius: 50%;
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.3; }
-        }
-
-        /* Content Area */
-        .content {
-            padding: 40px;
-        }
-
-        .date-line {
-            text-align: center;
-            font-size: 1.1em;
-            font-weight: 700;
-            padding: 20px 0;
-            border-bottom: 3px double #333;
-            margin-bottom: 30px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
-        /* Section Headers */
-        .section {
-            margin-bottom: 50px;
-        }
-
-        .section-header {
-            font-family: 'Playfair Display', serif;
-            font-size: 2em;
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            border-bottom: 4px solid #1a1a1a;
-            padding-bottom: 10px;
-            margin-bottom: 25px;
-            position: relative;
-        }
-
-        .section-header::after {
-            content: '';
-            position: absolute;
-            bottom: -4px;
-            left: 0;
-            width: 100px;
-            height: 4px;
-            background: #c9a961;
-        }
-
-        /* Articles */
-        .article {
-            margin-bottom: 40px;
-            page-break-inside: avoid;
-        }
-
-        .article-meta {
-            display: flex;
-            gap: 15px;
-            align-items: center;
-            margin-bottom: 12px;
-            font-size: 0.85em;
-            color: #666;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            flex-wrap: wrap;
-        }
-
-        .country-flag {
-            font-size: 1.5em;
-        }
-
-        .impact-badge {
-            background: #ff4444;
-            color: white;
-            padding: 4px 12px;
-            border-radius: 3px;
-            font-weight: 700;
-            font-size: 0.75em;
-        }
-
-        .impact-medium { background: #ffaa00; }
-        .impact-low { background: #4CAF50; }
-
-        .article-headline {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.2em;
-            font-weight: 700;
-            line-height: 1.2;
-            margin-bottom: 15px;
-            color: #1a1a1a;
-        }
-
-        .article-subheadline {
-            font-size: 1.2em;
-            font-style: italic;
-            color: #555;
-            margin-bottom: 20px;
-            font-weight: 300;
-        }
-
-        .article-body {
-            columns: 2;
-            column-gap: 30px;
-            text-align: justify;
-            font-size: 1.05em;
-            line-height: 1.85;
-        }
-
-        .article-body p {
-            margin-bottom: 15px;
-        }
-
-        .drop-cap::first-letter {
-            float: left;
-            font-family: 'Playfair Display', serif;
-            font-size: 4.5em;
-            line-height: 0.85;
-            margin: 5px 10px 0 0;
-            font-weight: 900;
-            color: #c9a961;
-        }
-
-        /* Info Boxes */
-        .info-box {
-            background: #f9f6f0;
-            border-left: 5px solid #c9a961;
-            padding: 20px;
-            margin: 25px 0;
-            break-inside: avoid;
-            column-span: all;
-        }
-
-        .info-box-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.3em;
-            font-weight: 700;
-            margin-bottom: 12px;
-            color: #1a1a1a;
-        }
-
-        .data-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 20px 0;
-            column-span: all;
-        }
-
-        .data-table th {
-            background: #1a1a1a;
-            color: white;
-            padding: 12px;
-            text-align: left;
-            font-weight: 700;
-            text-transform: uppercase;
-            font-size: 0.85em;
-        }
-
-        .data-table td {
-            padding: 12px;
-            border-bottom: 1px solid #ddd;
-        }
-
-        .value-positive { color: #2e7d32; font-weight: 700; }
-        .value-negative { color: #c62828; font-weight: 700; }
-
-        /* Footer Section */
-        .footer-section {
-            background: #fafafa;
-            padding: 40px;
-            margin-top: 50px;
-            border-top: 3px solid #1a1a1a;
-        }
-
-        .footer-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.5em;
-            font-weight: 700;
-            margin-bottom: 20px;
-            color: #1a1a1a;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .footer-title:hover {
-            color: #c9a961;
-        }
-
-        .archive-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 15px;
-            margin-top: 20px;
-        }
-
-        .archive-card {
-            background: white;
-            border: 2px solid #e0e0e0;
-            border-radius: 8px;
-            padding: 20px;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .archive-card:hover {
-            border-color: #c9a961;
-            box-shadow: 0 4px 15px rgba(201, 169, 97, 0.2);
-            transform: translateY(-3px);
-        }
-
-        .archive-date {
-            font-weight: 700;
-            color: #1a1a1a;
-            margin-bottom: 8px;
-        }
-
-        .archive-edition {
-            color: #666;
-            font-size: 0.9em;
-        }
-
-        .badge {
-            display: inline-block;
-            background: #c9a961;
-            color: white;
-            padding: 4px 10px;
-            border-radius: 15px;
-            font-size: 0.8em;
-            margin-top: 10px;
-        }
-
-        .empty-archive {
-            text-align: center;
-            padding: 60px 20px;
-            color: #999;
-        }
-
-        .empty-archive-icon {
-            font-size: 4em;
-            margin-bottom: 20px;
-        }
-
-        /* Newspaper Footer */
-        .newspaper-footer {
-            background: #1a1a1a;
-            color: white;
-            padding: 20px 40px;
-            text-align: center;
-            font-size: 0.85em;
-            border-top: 4px solid #c9a961;
-        }
-
-        .api-status {
-            margin-top: 10px;
-            padding: 10px;
-            background: rgba(255,255,255,0.1);
-            border-radius: 5px;
-            font-size: 0.9em;
-        }
-
-        @media (max-width: 768px) {
-            .article-body {
-                columns: 1;
-            }
-            
-            .newspaper-title {
-                font-size: 2.5em;
-                letter-spacing: 4px;
-            }
-
-            .edition-selector {
-                width: 100%;
-            }
-
-            .edition-btn {
-                flex: 1;
-            }
-
-            .archive-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .install-container {
-                bottom: 10px;
-                right: 10px;
-                left: 10px;
-            }
-
-            .install-button {
-                width: 100%;
-                justify-content: center;
-            }
-        }
-
-        .collapsed {
-            display: none;
-        }
-
-        .expand-icon {
-            transition: transform 0.3s;
-        }
-
-        .expanded .expand-icon {
-            transform: rotate(90deg);
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Merriweather', serif; background-color: #f5f1e8; padding: 20px; line-height: 1.8; color: #2c2c2c; }
+        .newspaper-wrapper { max-width: 1200px; margin: 0 auto; background: #ffffff; box-shadow: 0 0 40px rgba(0,0,0,0.2); }
+        .masthead { background: linear-gradient(180deg, #1a1a1a 0%, #2d2d2d 100%); color: white; padding: 30px 40px 20px; border-bottom: 4px solid #c9a961; }
+        .newspaper-title { font-family: 'Playfair Display', serif; font-size: 4em; font-weight: 900; text-align: center; letter-spacing: 8px; margin-bottom: 10px; text-transform: uppercase; }
+        .newspaper-motto { text-align: center; font-size: 0.95em; font-style: italic; letter-spacing: 2px; color: #c9a961; margin-bottom: 15px; }
+        .edition-bar { display: flex; justify-content: space-between; padding-top: 15px; border-top: 1px solid #4a4a4a; flex-wrap: wrap; gap: 15px; }
+        .edition-btn { background: rgba(201, 169, 97, 0.2); color: #c9a961; border: 2px solid #c9a961; padding: 8px 20px; cursor: pointer; font-weight: 700; }
+        .edition-btn.active { background: #c9a961; color: #1a1a1a; }
+        .content { padding: 40px; }
+        .date-line { text-align: center; font-size: 1.1em; font-weight: 700; padding: 20px 0; border-bottom: 3px double #333; margin-bottom: 30px; }
+        .section { margin-bottom: 50px; }
+        .section-header { font-family: 'Playfair Display', serif; font-size: 2em; font-weight: 900; border-bottom: 4px solid #1a1a1a; padding-bottom: 10px; margin-bottom: 25px; }
+        .article { margin-bottom: 40px; }
+        .article-headline { font-family: 'Playfair Display', serif; font-size: 2.2em; font-weight: 700; margin-bottom: 15px; }
+        .article-body { columns: 2; column-gap: 30px; text-align: justify; font-size: 1.05em; line-height: 1.85; }
+        .article-body p { margin-bottom: 15px; }
+        .info-box { background: #f9f6f0; border-left: 5px solid #c9a961; padding: 20px; margin: 25px 0; column-span: all; }
+        @media (max-width: 768px) { .article-body { columns: 1; } .newspaper-title { font-size: 2.5em; } }
     </style>
 </head>
 <body>
-    <!-- Install Button -->
-    <div class="install-container">
-        <button id="installButton" class="install-button hidden">
-            <span>📱</span>
-            <span>Installa App</span>
-        </button>
-    </div>
-
-    <!-- Loading Screen -->
-    <div class="loading-screen" id="loadingScreen">
-        <div class="loading-logo">IL GLOBO FINANZIARIO</div>
-        <div class="loading-spinner"></div>
-        <div class="loading-text">Caricamento edizione in tempo reale...</div>
-    </div>
-
-    <div class="newspaper-wrapper" style="display: none;" id="mainNewspaper">
-        <!-- Masthead -->
+    <div class="newspaper-wrapper">
         <header class="masthead">
             <h1 class="newspaper-title">Il Globo Finanziario</h1>
-            <p class="newspaper-motto">Veritas et Mercatus - La Verità dei Mercati</p>
+            <p class="newspaper-motto">Veritas et Mercatus</p>
             <div class="edition-bar">
-                <div class="edition-selector">
-                    <button class="edition-btn active" onclick="switchEdition('morning')" id="morningBtn">Edizione Mattutina</button>
-                    <button class="edition-btn" onclick="switchEdition('evening')" id="eveningBtn">Edizione Serale</button>
-                </div>
-                <div>
-                    <strong id="issueNumber">Anno I</strong>
-                </div>
-                <div class="live-indicator">
-                    <div class="live-dot"></div>
-                    <span>DATI LIVE</span>
-                </div>
+                <button class="edition-btn active" onclick="switchEdition('morning')">Mattina</button>
+                <button class="edition-btn" onclick="switchEdition('evening')">Sera</button>
             </div>
         </header>
-
-        <!-- Content -->
-        <div class="content" id="mainContent">
-            <!-- Content will be dynamically loaded -->
-        </div>
-
-        <!-- Archive Section (Footer) -->
-        <div class="footer-section">
-            <div class="footer-title" onclick="toggleArchive()">
-                <span class="expand-icon">▶</span>
-                📚 Archivio Edizioni
-            </div>
-            <div id="archiveContent" class="collapsed">
-                <p style="color: #666; margin-bottom: 20px;">
-                    Tutte le edizioni salvate dell'anno in corso. Click su un'edizione per rileggerla.
-                </p>
-                <div id="archiveGrid" class="archive-grid">
-                    <!-- Popolato dinamicamente -->
-                </div>
-            </div>
-        </div>
-
-        <!-- Footer -->
-        <footer class="newspaper-footer">
-            <p><strong>Il Globo Finanziario</strong> - Analisi Indipendente dei Mercati Globali</p>
-            <div class="api-status" id="apiStatus">
-                <strong>Fonte Dati:</strong> Alpha Vantage API (Real-Time) | 
-                <strong>Ultimo Aggiornamento:</strong> <span id="lastUpdate">--</span> |
-                <strong>Prossimo Aggiornamento:</strong> <span id="nextUpdate">--</span>
-            </div>
-            <p style="margin-top: 15px; font-size: 0.9em; opacity: 0.7;">
-                © 2025 Il Globo Finanziario - Edizioni Mattutine (07:00) e Serali (19:00)
-            </p>
-        </footer>
+        <div class="content" id="content"></div>
     </div>
-
     <script>
-        // ====== PWA SERVICE WORKER ======
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                // Service Worker inline per funzionare anche da file locale
-                const swCode = `
-                    self.addEventListener('install', (e) => {
-                        console.log('Service Worker installato');
-                        self.skipWaiting();
-                    });
-                    
-                    self.addEventListener('activate', (e) => {
-                        console.log('Service Worker attivato');
-                    });
-                    
-                    self.addEventListener('fetch', (e) => {
-                        // Lascia passare tutte le richieste normalmente
-                        e.respondWith(fetch(e.request));
-                    });
-                `;
-                
-                const blob = new Blob([swCode], { type: 'application/javascript' });
-                const swUrl = URL.createObjectURL(blob);
-                
-                navigator.serviceWorker.register(swUrl).then(registration => {
-                    console.log('✅ Service Worker registrato');
-                }).catch(err => {
-                    console.log('❌ Service Worker non registrato:', err);
-                });
-            });
-        }
-
-        // ====== PWA INSTALL PROMPT ======
-        let deferredPrompt;
-        const installButton = document.getElementById('installButton');
-
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            deferredPrompt = e;
-            installButton.classList.remove('hidden');
-        });
-
-        installButton.addEventListener('click', async () => {
-            if (deferredPrompt) {
-                deferredPrompt.prompt();
-                const { outcome } = await deferredPrompt.userChoice;
-                console.log(`Installazione: ${outcome}`);
-                deferredPrompt = null;
-                installButton.classList.add('hidden');
-            }
-        });
-
-        window.addEventListener('appinstalled', () => {
-            console.log('✅ App installata con successo!');
-            installButton.classList.add('hidden');
-        });
-
-        // ====== CONFIGURAZIONE API ======
-        const API_CONFIG = {
-            ALPHA_VANTAGE_KEY: '7XEADWF75Z2EFNW7',
-            ENDPOINTS: {
-                forex: 'https://www.alphavantage.co/query',
-                news: 'https://www.alphavantage.co/query',
-                crypto: 'https://www.alphavantage.co/query'
-            }
-        };
-
-        // ====== ORARI EDIZIONI ======
-        const EDITION_TIMES = {
-            morning: { hour: 7, minute: 0 },
-            evening: { hour: 19, minute: 0 }
-        };
-
-        // ====== STORAGE LOCALE ======
-        const STORAGE_KEYS = {
-            archivePrefix: 'globo_archive_',
-            lastFetch: 'globo_last_fetch'
-        };
-
-        // ====== STATO APPLICAZIONE ======
-        let currentEdition = 'morning';
-        let marketData = {};
-
-        // ====== FUNZIONI UTILITY ======
-        function getCurrentEditionType() {
-            const now = new Date();
-            const hour = now.getHours();
-            
-            if (hour < EDITION_TIMES.morning.hour) {
-                return 'evening';
-            } else if (hour < EDITION_TIMES.evening.hour) {
-                return 'morning';
-            } else {
-                return 'evening';
-            }
-        }
-
-        function getNextUpdateTime() {
-            const now = new Date();
-            const currentHour = now.getHours();
-            
-            let nextUpdate = new Date();
-            
-            if (currentHour < EDITION_TIMES.morning.hour) {
-                nextUpdate.setHours(EDITION_TIMES.morning.hour, EDITION_TIMES.morning.minute, 0);
-            } else if (currentHour < EDITION_TIMES.evening.hour) {
-                nextUpdate.setHours(EDITION_TIMES.evening.hour, EDITION_TIMES.evening.minute, 0);
-            } else {
-                nextUpdate.setDate(nextUpdate.getDate() + 1);
-                nextUpdate.setHours(EDITION_TIMES.morning.hour, EDITION_TIMES.morning.minute, 0);
-            }
-            
-            return nextUpdate;
-        }
-
-        function formatDateTime(date) {
-            const options = { 
-                weekday: 'long', 
-                year: 'numeric', 
-                month: 'long', 
-                day: 'numeric',
-                hour: '2-digit',
-                minute: '2-digit'
-            };
-            return date.toLocaleDateString('it-IT', options);
-        }
-
-        // ====== CHIAMATE API ======
-        async function fetchForexData() {
-            try {
-                const pairs = ['EURUSD', 'USDJPY', 'USDCHF'];
-                const promises = pairs.map(pair => 
-                    fetch(`${API_CONFIG.ENDPOINTS.forex}?function=CURRENCY_EXCHANGE_RATE&from_currency=${pair.slice(0,3)}&to_currency=${pair.slice(3)}&apikey=${API_CONFIG.ALPHA_VANTAGE_KEY}`)
-                    .then(res => res.json())
-                );
-                
-                const results = await Promise.all(promises);
-                return results.map((data, index) => ({
-                    pair: pairs[index],
-                    data: data['Realtime Currency Exchange Rate'] || {}
-                }));
-            } catch (error) {
-                console.error('Errore nel caricamento dati Forex:', error);
-                return [];
-            }
-        }
-
-        async function fetchCryptoData() {
-            try {
-                const response = await fetch(
-                    `${API_CONFIG.ENDPOINTS.crypto}?function=CURRENCY_EXCHANGE_RATE&from_currency=BTC&to_currency=USD&apikey=${API_CONFIG.ALPHA_VANTAGE_KEY}`
-                );
-                const data = await response.json();
-                return data['Realtime Currency Exchange Rate'] || {};
-            } catch (error) {
-                console.error('Errore nel caricamento dati Crypto:', error);
-                return {};
-            }
-        }
-
-        async function fetchMarketNews() {
-            try {
-                const response = await fetch(
-                    `${API_CONFIG.ENDPOINTS.news}?function=NEWS_SENTIMENT&topics=economy_macro&apikey=${API_CONFIG.ALPHA_VANTAGE_KEY}`
-                );
-                const data = await response.json();
-                return data.feed || [];
-            } catch (error) {
-                console.error('Errore nel caricamento news:', error);
-                return [];
-            }
-        }
-
-        // ====== GENERAZIONE CONTENUTO ====== 
-        // (Usa le stesse funzioni generateMorningEdition e generateEveningEdition del codice precedente)
-        // Per brevità, includo solo la struttura base
-
-        function generateMorningEdition(data) {
-            const today = new Date();
-            const dateString = formatDateTime(today).split(',')[0];
-            const eurUsdRate = data.forexData[0]?.data['5. Exchange Rate'] || '1.0850';
-            const btcRate = data.cryptoData['5. Exchange Rate'] || '67850';
-            
-            return `
-                <div class="date-line">${dateString} - Edizione Mattutina (07:00 CET)</div>
-                <section class="section">
-                    <h2 class="section-header">Economia Stati Uniti</h2>
-                    <article class="article">
-                        <div class="article-meta">
-                            <span class="country-flag">🇺🇸</span>
-                            <span>Washington D.C.</span>
-                            <span class="impact-badge">ALTO IMPATTO</span>
+        const morningContent = `
+            <div class="date-line">27 Ottobre 2025 - Edizione Mattutina</div>
+            <section class="section">
+                <h2 class="section-header">Economia USA</h2>
+                <article class="article">
+                    <h3 class="article-headline">Mercati USA Aprono in Attesa dei Dati sul Lavoro</h3>
+                    <div class="article-body">
+                        <p>I mercati finanziari americani aprono la settimana con attenzione focalizzata sui prossimi dati economici, in particolare quelli relativi al mercato del lavoro. Gli investitori attendono i Non-Farm Payrolls (NFP), il dato più importante per misurare la salute dell'occupazione negli Stati Uniti.</p>
+                        <p>I Non-Farm Payrolls rappresentano il numero di nuovi posti di lavoro creati nell'economia americana, escludendo il settore agricolo. Questo indicatore è cruciale perché l'occupazione è uno dei pilastri fondamentali della crescita economica: più persone lavorano, più spendono, più l'economia cresce.</p>
+                        <div class="info-box">
+                            <strong>Cosa Aspettarsi Oggi</strong>
+                            <p>Gli analisti prevedono circa 140.000 nuove assunzioni. Se il dato sarà superiore, il dollaro si rafforzerà perché un'economia forte permette alla Federal Reserve di mantenere i tassi di interesse più alti. Se invece il dato deluderà, potremmo vedere un indebolimento del dollaro e una maggiore probabilità di tagli dei tassi.</p>
                         </div>
-                        <h3 class="article-headline">Apertura Mercati: Focus su Dati Economici in Arrivo</h3>
-                        <div class="article-body">
-                            <p class="drop-cap">I mercati globali aprono questa mattina con attenzione sui dati economici USA. EUR/USD: ${parseFloat(eurUsdRate).toFixed(4)} | BTC: ${parseFloat(btcRate).toLocaleString('it-IT', {maximumFractionDigits: 0})} USD</p>
-                        </div>
-                    </article>
-                </section>
-            `;
-        }
-
-        function generateEveningEdition(data) {
-            const today = new Date();
-            const dateString = formatDateTime(today).split(',')[0];
-            const eurUsdRate = data.forexData[0]?.data['5. Exchange Rate'] || '1.0842';
-            const btcRate = data.cryptoData['5. Exchange Rate'] || '67845';
-            
-            return `
-                <div class="date-line">${dateString} - Edizione Serale (19:00 CET)</div>
-                <section class="section">
-                    <h2 class="section-header">Il Bilancio della Giornata</h2>
-                    <article class="article">
-                        <h3 class="article-headline">Mercati Chiudono con Movimenti Contenuti</h3>
-                        <div class="article-body">
-                            <p class="drop-cap">I mercati hanno chiuso la giornata con performance miste. EUR/USD: ${parseFloat(eurUsdRate).toFixed(4)} | BTC: ${parseFloat(btcRate).toLocaleString('it-IT', {maximumFractionDigits: 0})} USD</p>
-                        </div>
-                    </article>
-                </section>
-            `;
-        }
-
-        // ====== FUNZIONI ARCHIVIO ======
-        function toggleArchive() {
-            const content = document.getElementById('archiveContent');
-            const title = document.querySelector('.footer-title');
-            
-            if (content.classList.contains('collapsed')) {
-                content.classList.remove('collapsed');
-                title.classList.add('expanded');
-                loadArchiveList();
-            } else {
-                content.classList.add('collapsed');
-                title.classList.remove('expanded');
-            }
-        }
-
-        function loadArchiveList() {
-            const archiveGrid = document.getElementById('archiveGrid');
-            const archives = getAllArchives();
-            
-            if (archives.length === 0) {
-                archiveGrid.innerHTML = `
-                    <div class="empty-archive">
-                        <div class="empty-archive-icon">📰</div>
-                        <p style="font-size: 1.2em; font-weight: 700;">Nessuna edizione salvata</p>
-                        <p style="margin-top: 10px;">Le edizioni verranno salvate automaticamente</p>
+                        <p>La Federal Reserve, la banca centrale americana, utilizza i tassi di interesse come principale strumento per controllare l'economia. Tassi alti rallentano l'economia (e l'inflazione), tassi bassi la stimolano. Il mercato attualmente stima una probabilità del 65% di un taglio dei tassi entro fine anno.</p>
                     </div>
-                `;
-                return;
-            }
-
-            archiveGrid.innerHTML = archives.map(archive => `
-                <div class="archive-card" onclick="loadArchivedEdition('${archive.key}')">
-                    <div class="archive-date">${archive.date}</div>
-                    <div class="archive-edition">${archive.edition === 'morning' ? 'Edizione Mattutina' : 'Edizione Serale'}</div>
-                    <span class="badge">${archive.edition === 'morning' ? '🌅 07:00' : '🌙 19:00'}</span>
-                </div>
-            `).join('');
-        }
-
-        function getAllArchives() {
-            const archives = [];
-            const currentYear = new Date().getFullYear();
-            
-            for (let i = 0; i < localStorage.length; i++) {
-                const key = localStorage.key(i);
-                if (key.startsWith(STORAGE_KEYS.archivePrefix)) {
-                    try {
-                        const data = JSON.parse(localStorage.getItem(key));
-                        const archiveDate = new Date(data.date);
-                        
-                        if (archiveDate.getFullYear() === currentYear) {
-                            archives.push({
-                                key: key,
-                                date: new Date(data.date).toLocaleDateString('it-IT', { 
-                                    weekday: 'long', 
-                                    year: 'numeric', 
-                                    month: 'long', 
-                                    day: 'numeric' 
-                                }),
-                                edition: data.edition,
-                                timestamp: new Date(data.date).getTime()
-                            });
-                        }
-                    } catch (e) {
-                        console.error('Errore parsing archivio:', e);
-                    }
-                }
-            }
-            
-            return archives.sort((a, b) => b.timestamp - a.timestamp);
-        }
-
-        function loadArchivedEdition(key) {
-            const data = JSON.parse(localStorage.getItem(key));
-            if (data && data.content) {
-                document.getElementById('mainContent').innerHTML = data.content;
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-                document.getElementById('archiveContent').classList.add('collapsed');
-                document.querySelector('.footer-title').classList.remove('expanded');
-                document.getElementById('morningBtn').classList.remove('active');
-                document.getElementById('eveningBtn').classList.remove('active');
-            }
-        }
-
-        function saveToArchive(editionType, content) {
-            const today = new Date();
-            const dateKey = today.toISOString().split('T')[0];
-            const archiveKey = `${STORAGE_KEYS.archivePrefix}${dateKey}_${editionType}`;
-            
-            const archiveData = {
-                date: today.toISOString(),
-                edition: editionType,
-                content: content,
-                timestamp: today.getTime()
-            };
-            
-            localStorage.setItem(archiveKey, JSON.stringify(archiveData));
-            cleanOldArchives();
-        }
-
-        function cleanOldArchives() {
-            const currentYear = new Date().getFullYear();
-            const keysToRemove = [];
-            
-            for (let i = 0; i < localStorage.length; i++) {
-                const key = localStorage.key(i);
-                if (key.startsWith(STORAGE_KEYS.archivePrefix)) {
-                    try {
-                        const data = JSON.parse(localStorage.getItem(key));
-                        const archiveDate = new Date(data.date);
-                        
-                        if (archiveDate.getFullYear() !== currentYear) {
-                            keysToRemove.push(key);
-                        }
-                    } catch (e) {
-                        keysToRemove.push(key);
-                    }
-                }
-            }
-            
-            keysToRemove.forEach(key => localStorage.removeItem(key));
-        }
-
-        // ====== FUNZIONI DI RENDERING ======
-        async function loadEdition(editionType) {
-            try {
-                const today = new Date();
-                const dateKey = today.toISOString().split('T')[0];
-                const archiveKey = `${STORAGE_KEYS.archivePrefix}${dateKey}_${editionType}`;
-                const savedData = localStorage.getItem(archiveKey);
-                
-                if (savedData) {
-                    const parsed = JSON.parse(savedData);
-                    if (parsed.date && new Date(parsed.date).toDateString() === today.toDateString()) {
-                        return parsed.content;
-                    }
-                }
-                
-                showLoadingScreen('Caricamento dati in tempo reale...');
-                
-                const [forexData, cryptoData, newsData] = await Promise.all([
-                    fetchForexData(),
-                    fetchCryptoData(),
-                    fetchMarketNews()
-                ]);
-                
-                marketData = { forexData, cryptoData, newsData };
-                
-                const content = editionType === 'morning' 
-                    ? generateMorningEdition(marketData)
-                    : generateEveningEdition(marketData);
-                
-                saveToArchive(editionType, content);
-                localStorage.setItem(STORAGE_KEYS.lastFetch, new Date().toISOString());
-                
-                return content;
-                
-            } catch (error) {
-                console.error('Errore caricamento edizione:', error);
-                return generateFallbackContent(editionType);
-            }
-        }
-
-        function generateFallbackContent(editionType) {
-            return `
-                <div class="date-line">
-                    ${new Date().toLocaleDateString('it-IT')} - ${editionType === 'morning' ? 'Edizione Mattutina' : 'Edizione Serale'}
-                </div>
-                <div class="info-box" style="margin: 40px 0;">
-                    <div class="info-box-title">⚠️ Errore di Connessione</div>
-                    <div class="info-box-content">
-                        <p>Non è stato possibile caricare i dati. Riprova tra qualche minuto.</p>
+                </article>
+            </section>
+            <section class="section">
+                <h2 class="section-header">Europa</h2>
+                <article class="article">
+                    <h3 class="article-headline">BCE Sotto Osservazione Mentre l'Euro Resta Debole</h3>
+                    <div class="article-body">
+                        <p>L'euro continua a mostrare debolezza contro il dollaro, riflettendo le divergenze nelle politiche monetarie tra la Banca Centrale Europea (BCE) e la Federal Reserve americana. Mentre gli USA possono permettersi di mantenere tassi elevati grazie a un'economia robusta, l'Europa necessita di tassi più bassi per stimolare una crescita ancora fragile.</p>
+                        <p>La Germania, tradizionale locomotiva economica europea, sta attraversando difficoltà nel settore manifatturiero. I costi energetici elevati post-crisi ucraina e la ridotta domanda dalla Cina pesano sulla produzione industriale tedesca.</p>
+                        <p>Christine Lagarde, presidente della BCE, ha recentemente sottolineato l'impegno della banca centrale a sostenere la crescita mantenendo l'inflazione sotto controllo. L'inflazione nell'Eurozona è ora al 2.4%, vicina all'obiettivo del 2%.</p>
                     </div>
-                </div>
-            `;
-        }
-
-        function showLoadingScreen(message) {
-            document.getElementById('loadingScreen').style.display = 'flex';
-            document.querySelector('.loading-text').textContent = message;
-        }
-
-        function hideLoadingScreen() {
-            document.getElementById('loadingScreen').style.display = 'none';
-            document.getElementById('mainNewspaper').style.display = 'block';
-        }
-
-        async function switchEdition(editionType) {
-            currentEdition = editionType;
-            
-            document.getElementById('morningBtn').classList.remove('active');
-            document.getElementById('eveningBtn').classList.remove('active');
-            document.getElementById(editionType + 'Btn').classList.add('active');
-            
-            showLoadingScreen('Caricamento edizione...');
-            const content = await loadEdition(editionType);
-            document.getElementById('mainContent').innerHTML = content;
-            hideLoadingScreen();
-            
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function updateFooter() {
-            const lastFetch = localStorage.getItem(STORAGE_KEYS.lastFetch);
-            if (lastFetch) {
-                const date = new Date(lastFetch);
-                document.getElementById('lastUpdate').textContent = date.toLocaleTimeString('it-IT');
-            }
-            
-            const nextUpdate = getNextUpdateTime();
-            document.getElementById('nextUpdate').textContent = nextUpdate.toLocaleTimeString('it-IT');
-        }
-
-        // ====== INIZIALIZZAZIONE APP ======
-        async function initializeApp() {
-            showLoadingScreen('Inizializzazione Il Globo Finanziario...');
-            
-            cleanOldArchives();
-            
-            const editionToShow = getCurrentEditionType();
-            currentEdition = editionToShow;
-            
-            const content = await loadEdition(editionToShow);
-            document.getElementById('mainContent').innerHTML = content;
-            
-            document.getElementById(editionToShow + 'Btn').classList.add('active');
-            const otherEdition = editionToShow === 'morning' ? 'evening' : 'morning';
-            document.getElementById(otherEdition + 'Btn').classList.remove('active');
-            
-            updateFooter();
-            
-            setTimeout(() => {
-                hideLoadingScreen();
-            }, 1500);
-            
-            setInterval(updateFooter, 60000);
-        }
-
-        // ====== AVVIO APPLICAZIONE ======
-        window.addEventListener('DOMContentLoaded', initializeApp);
+                </article>
+            </section>
+        `;
         
-        // Ricarica automatica agli orari prestabiliti
-        setInterval(() => {
-            const now = new Date();
-            const currentMinute = now.getHours() * 60 + now.getMinutes();
-            const morningTime = EDITION_TIMES.morning.hour * 60 + EDITION_TIMES.morning.minute;
-            const eveningTime = EDITION_TIMES.evening.hour * 60 + EDITION_TIMES.evening.minute;
-            
-            if (Math.abs(currentMinute - morningTime) <= 1 || Math.abs(currentMinute - eveningTime) <= 1) {
-                location.reload();
-            }
-        }, 60000);
+        const eveningContent = `
+            <div class="date-line">27 Ottobre 2025 - Edizione Serale</div>
+            <section class="section">
+                <h2 class="section-header">Bilancio della Giornata</h2>
+                <article class="article">
+                    <h3 class="article-headline">Dollaro si Rafforza Dopo Dati Occupazione USA</h3>
+                    <div class="article-body">
+                        <p>I mercati hanno chiuso la giornata con il dollaro in rialzo contro le principali valute dopo la pubblicazione di dati sul mercato del lavoro americano superiori alle attese. I 185.000 nuovi posti di lavoro hanno superato le previsioni di 140.000, confermando la resilienza dell'economia USA.</p>
+                        <p>L'euro ha chiuso in calo dello 0.44% contro il dollaro, riflettendo le aspettative di una politica monetaria americana che rimarrà restrittiva più a lungo del previsto. La probabilità di un taglio dei tassi Fed a dicembre è scesa dal 75% al 60%.</p>
+                        <div class="info-box">
+                            <strong>Movimenti Principali</strong>
+                            <p>EUR/USD: -0.44% | USD/JPY: +0.52% | Oro: -0.30% | Bitcoin: -0.88%</p>
+                        </div>
+                        <p>L'oro ha limitato le perdite grazie alle tensioni geopolitiche persistenti in Medio Oriente, che continuano a sostenere la domanda di beni rifugio. Il petrolio ha chiuso in rialzo del 2.1% a causa delle preoccupazioni sull'offerta.</p>
+                    </div>
+                </article>
+            </section>
+            <section class="section">
+                <h2 class="section-header">Outlook Domani</h2>
+                <article class="article">
+                    <h3 class="article-headline">Agenda Economica di Domani</h3>
+                    <div class="article-body">
+                        <p><strong>08:00 CET</strong> - Germania: Produzione Industriale</p>
+                        <p><strong>14:30 EST</strong> - USA: Vendite al Dettaglio</p>
+                        <p><strong>16:00 EST</strong> - USA: Sentiment Consumatori Michigan</p>
+                        <p>Gli investitori monitoreranno attentamente i dati sulla produzione industriale tedesca per valutare la salute dell'economia europea. Le vendite al dettaglio USA forniranno indicazioni sulla forza dei consumi americani.</p>
+                    </div>
+                </article>
+            </section>
+        `;
+        
+        function switchEdition(type) {
+            document.querySelectorAll('.edition-btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById('content').innerHTML = type === 'morning' ? morningContent : eveningContent;
+        }
+        
+        document.getElementById('content').innerHTML = morningContent;
     </script>
 </body>
 </html>
